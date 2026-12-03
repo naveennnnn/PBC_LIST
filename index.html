@@ -3,595 +3,140 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naveen — PCB Job List</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Naveen — Product & GCC Job Tracker</title>
 <style>
-  :root {
-    --bg: #0e0f11;
-    --bg2: #16181c;
-    --bg3: #1e2026;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #f0f0f0;
-    --text2: #9a9da6;
-    --text3: #5a5d66;
-    --accent: #4f8ef7;
-    --accent2: #3a6fd4;
-    --green: #34c97a;
-    --amber: #f5a623;
-    --red: #f05555;
-    --t1: #f5c842;
-    --t1bg: rgba(245,200,66,0.1);
-    --t2: #4f8ef7;
-    --t2bg: rgba(79,142,247,0.1);
-    --t3: #34c97a;
-    --t3bg: rgba(52,201,122,0.1);
-    --perk-wlb: #a78bfa;
-    --perk-wlb-bg: rgba(167,139,250,0.12);
-    --perk-learn: #38bdf8;
-    --perk-learn-bg: rgba(56,189,248,0.12);
-    --perk-blr: #fb923c;
-    --perk-blr-bg: rgba(251,146,60,0.12);
-    --perk-food: #f472b6;
-    --perk-food-bg: rgba(244,114,182,0.12);
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-
-  /* Header */
-  .hero {
-    background: var(--bg2);
-    border-bottom: 1px solid var(--border);
-    padding: 2rem 2.5rem 1.5rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-  .hero-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 1.25rem;
-  }
-  .hero-title h1 {
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.4px;
-    color: var(--text);
-  }
-  .hero-title p {
-    font-size: 13px;
-    color: var(--text2);
-    margin-top: 3px;
-  }
-  .stats-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .stat {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-size: 12px;
-    color: var(--text2);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .stat strong { color: var(--text); font-weight: 500; }
-  .stat .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-  }
-
-  /* Controls */
-  .controls {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .search-wrap {
-    position: relative;
-    flex: 1;
-    min-width: 200px;
-    max-width: 300px;
-  }
-  .search-wrap svg {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    opacity: 0.35;
-    pointer-events: none;
-  }
-  .search-input {
-    width: 100%;
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    padding: 7px 12px 7px 32px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .search-input:focus { border-color: var(--border2); }
-  .search-input::placeholder { color: var(--text3); }
-  .filter-btn {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text2);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 7px 14px;
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
-  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .filter-btn.t1a { background: var(--t1bg); border-color: var(--t1); color: var(--t1); }
-  .filter-btn.t2a { background: var(--t2bg); border-color: var(--t2); color: var(--t2); }
-  .filter-btn.t3a { background: var(--t3bg); border-color: var(--t3); color: var(--t3); }
-
-  /* Perk filter buttons */
-  .perk-filters {
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
-  .perk-btn {
-    background: var(--bg3);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    color: var(--text2);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 5px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .perk-btn:hover { border-color: var(--border2); color: var(--text); }
-  .perk-btn.active-wlb { background: var(--perk-wlb-bg); border-color: var(--perk-wlb); color: var(--perk-wlb); }
-  .perk-btn.active-learn { background: var(--perk-learn-bg); border-color: var(--perk-learn); color: var(--perk-learn); }
-  .perk-btn.active-blr { background: var(--perk-blr-bg); border-color: var(--perk-blr); color: var(--perk-blr); }
-  .perk-btn.active-food { background: var(--perk-food-bg); border-color: var(--perk-food); color: var(--perk-food); }
-
-  /* Bulk bar */
-  .bulk-bar {
-    margin: 1.5rem 2.5rem 0;
-    background: linear-gradient(135deg, rgba(79,142,247,0.08), rgba(52,201,122,0.06));
-    border: 1px solid rgba(79,142,247,0.2);
-    border-radius: 12px;
-    padding: 14px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .bulk-bar-text { font-size: 13px; color: var(--text2); }
-  .bulk-bar-text strong { color: var(--text); }
-  .bulk-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-  .bulk-link {
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 6px 14px;
-    border-radius: 8px;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: opacity 0.15s;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .bulk-link:hover { opacity: 0.85; }
-  .bulk-link.naukri { background: rgba(52,201,122,0.15); border: 1px solid rgba(52,201,122,0.3); color: var(--green); }
-  .bulk-link.linkedin { background: rgba(79,142,247,0.15); border: 1px solid rgba(79,142,247,0.3); color: var(--accent); }
-
-  /* Main content */
-  .main { padding: 1.5rem 2.5rem 3rem; }
-
-  /* Tier section */
-  .tier-section { margin-bottom: 2rem; }
-  .tier-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border);
-  }
-  .tier-tag {
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
-  .tier-tag.t1 { background: var(--t1bg); color: var(--t1); border: 1px solid rgba(245,200,66,0.2); }
-  .tier-tag.t2 { background: var(--t2bg); color: var(--t2); border: 1px solid rgba(79,142,247,0.2); }
-  .tier-tag.t3 { background: var(--t3bg); color: var(--t3); border: 1px solid rgba(52,201,122,0.2); }
-  .tier-header-text { font-size: 13px; color: var(--text2); }
-
-  /* Company grid */
-  .company-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-    gap: 10px;
-  }
-  .company-card {
-    background: var(--bg2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: border-color 0.2s, background 0.2s;
-    animation: fadeIn 0.3s ease both;
-  }
-  .company-card:hover {
-    border-color: var(--border2);
-    background: var(--bg3);
-  }
-  .co-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-  }
-  .co-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: none; }
-  }
-  .co-initial {
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 600;
-    flex-shrink: 0;
-    font-family: 'DM Mono', monospace;
-  }
-  .co-initial.t1 { background: var(--t1bg); color: var(--t1); }
-  .co-initial.t2 { background: var(--t2bg); color: var(--t2); }
-  .co-initial.t3 { background: var(--t3bg); color: var(--t3); }
-  .co-name {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex: 1;
-    min-width: 0;
-  }
-  .co-perks {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-    flex-shrink: 0;
-  }
-  .perk-tag {
-    font-size: 10px;
-    font-weight: 500;
-    padding: 2px 7px;
-    border-radius: 10px;
-    white-space: nowrap;
-    border: 1px solid transparent;
-  }
-  .perk-wlb { background: var(--perk-wlb-bg); color: var(--perk-wlb); }
-  .perk-learn { background: var(--perk-learn-bg); color: var(--perk-learn); }
-  .perk-blr { background: var(--perk-blr-bg); color: var(--perk-blr); }
-  .perk-food { background: var(--perk-food-bg); color: var(--perk-food); }
-  .co-links { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
-  .co-link {
-    text-decoration: none;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 9px;
-    border-radius: 6px;
-    transition: opacity 0.15s, transform 0.1s;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-family: 'DM Sans', sans-serif;
-  }
-  .co-link:hover { opacity: 0.8; transform: translateY(-1px); }
-  .co-link.naukri { background: var(--t3bg); color: var(--green); border: 1px solid rgba(52,201,122,0.2); }
-  .co-link.linkedin { background: var(--t2bg); color: var(--accent); border: 1px solid rgba(79,142,247,0.2); }
-  .co-link.careers { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
-
-  /* Empty state */
-  .empty {
-    text-align: center;
-    padding: 4rem 1rem;
-    color: var(--text3);
-  }
-  .empty p { margin-top: 8px; font-size: 13px; }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 1.5rem;
-    font-size: 12px;
-    color: var(--text3);
-    border-top: 1px solid var(--border);
-  }
-
-  @media (max-width: 640px) {
-    .hero, .main { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .bulk-bar { margin-left: 1.25rem; margin-right: 1.25rem; }
-    .co-links { flex-direction: column; }
-    .hero-top { flex-direction: column; }
-  }
+:root{--bg:#0e0f11;--bg2:#16181c;--bg3:#1e2026;--border:rgba(255,255,255,.09);--text:#f0f0f0;--muted:#9a9da6;--accent:#4f8ef7;--green:#34c97a;--amber:#f5a623;--red:#f05555}
+*{box-sizing:border-box;margin:0;padding:0}body{font:14px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text)}
+header{position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--border);padding:20px 24px}
+h1{font-size:21px;font-weight:650}header p{color:var(--muted);font-size:12px;margin:4px 0 14px}
+.stats,.controls,.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stat,.btn,select,input{border:1px solid var(--border);background:var(--bg3);color:var(--text);border-radius:8px;padding:8px 11px;font:inherit}.stat{font-size:12px;color:var(--muted)}.stat strong{color:var(--text)}
+.controls{margin-top:12px}.controls input{flex:1;min-width:190px}.btn{cursor:pointer;font-size:12px}.btn.active{background:var(--accent);border-color:var(--accent)}.filters{margin-top:10px}.filters label{font-size:12px;color:var(--muted)}select{font-size:12px}
+main{padding:22px 24px 36px}.intro{color:var(--muted);font-size:12px;margin-bottom:16px}.tier{margin:24px 0}.tier h2{font-size:15px;border-bottom:1px solid var(--border);padding-bottom:9px;margin-bottom:12px}.tier h2 span{font-weight:400;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}.card{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:14px;display:flex;flex-direction:column;gap:9px}.top{display:flex;justify-content:space-between;gap:10px}.name{font-weight:650}.badge{font-size:10px;color:#b8d1ff;background:#22334e;border-radius:12px;padding:3px 7px;white-space:nowrap}.meta{color:var(--muted);font-size:12px}.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{font-size:10px;border:1px solid var(--border);border-radius:12px;padding:2px 7px;color:#c4c7ce}.links,.actions{display:flex;flex-wrap:wrap;gap:6px}.links a,.actions button{font-size:11px;text-decoration:none;color:#a9c8ff;background:#202b3c;border:1px solid #304665;border-radius:6px;padding:5px 8px;cursor:pointer}.links a.career{color:#a7f0ca;background:#1c3027;border-color:#2d5140}.status{width:100%;font-size:11px;padding:6px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:6px}
+.empty{padding:50px;text-align:center;color:var(--muted)}footer{padding:20px;text-align:center;color:var(--muted);border-top:1px solid var(--border);font-size:11px}
+@media(max-width:600px){header,main{padding:16px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}}
 </style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="hero-top">
-    <div class="hero-title">
-      <h1>WLB &amp; Learning — Job Tracker</h1>
-      <p>Naveen &nbsp;·&nbsp; Java Developer &nbsp;·&nbsp; Bangalore &nbsp;·&nbsp; 1–3 Years Experience</p>
-    </div>
-    <div class="stats-row">
-      <div class="stat"><span class="dot" style="background:var(--t1)"></span>Tier 1: <strong id="count-t1">0</strong></div>
-      <div class="stat"><span class="dot" style="background:var(--t2)"></span>Tier 2: <strong id="count-t2">0</strong></div>
-      <div class="stat"><span class="dot" style="background:var(--t3)"></span>Tier 3: <strong id="count-t3">0</strong></div>
-      <div class="stat"><span class="dot"></span>Total: <strong id="count-total">0 companies</strong></div>
-    </div>
-  </div>
-  <div class="controls">
-    <div class="search-wrap">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input class="search-input" type="text" id="search" placeholder="Search companies..." oninput="render()">
-    </div>
-    <button class="filter-btn active" id="btn-all" onclick="setFilter('all')">All</button>
-    <button class="filter-btn" id="btn-t1" onclick="setFilter('t1')">Tier 1</button>
-    <button class="filter-btn" id="btn-t2" onclick="setFilter('t2')">Tier 2</button>
-    <button class="filter-btn" id="btn-t3" onclick="setFilter('t3')">Tier 3</button>
-  </div>
-  <div class="perk-filters">
-    <button class="perk-btn" id="perk-wlb" onclick="togglePerk('wlb')">⚖️ WLB</button>
-    <button class="perk-btn" id="perk-learn" onclick="togglePerk('learn')">📚 Learning</button>
-    <button class="perk-btn" id="perk-blr" onclick="togglePerk('blr')">📍 Bangalore</button>
-    <button class="perk-btn" id="perk-food" onclick="togglePerk('food')">🍕 Food</button>
-  </div>
+<header>
+<h1>Product & GCC Job Tracker</h1>
+<p>Java / Backend Engineer · 3–4 YOE · Chennai + Bengaluru · Target band ₹18–22 LPA (role-dependent)</p>
+<div class="stats">
+<div class="stat">Priority A <strong id="aCount">0</strong></div><div class="stat">Selective B <strong id="bCount">0</strong></div><div class="stat">Opportunistic C <strong id="cCount">0</strong></div><div class="stat">Total <strong id="total">0</strong></div><div class="stat">Visible <strong id="visible">0</strong></div>
 </div>
-
-<div class="bulk-bar">
-  <div class="bulk-bar-text"><strong>Bulk search</strong> — Find all Java Developer jobs in Bangalore at once</div>
-  <div class="bulk-btns">
-    <a class="bulk-link naukri" href="https://www.naukri.com/java-developer-jobs-in-bengaluru?experience=1,3&jobAge=7" target="_blank">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      All Jobs – Naukri
-    </a>
-    <a class="bulk-link linkedin" href="https://www.linkedin.com/jobs/search/?keywords=Java+Developer&location=Bengaluru%2C+Karnataka&f_E=2%2C3&f_TPR=r604800" target="_blank">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      All Jobs – LinkedIn
-    </a>
-  </div>
+<div class="controls">
+<input id="search" placeholder="Search company, stack, city or notes…" oninput="render()">
+<button class="btn active" onclick="setTier('all',this)">All</button><button class="btn" onclick="setTier('A',this)">Priority A</button><button class="btn" onclick="setTier('B',this)">Selective B</button><button class="btn" onclick="setTier('C',this)">Opportunistic C</button>
 </div>
-
-<main class="main" id="main"></main>
-
-<footer id="footer"></footer>
-
+<div class="filters">
+<label>City <select id="city" onchange="render()"><option value="all">Any listed city</option><option>Chennai</option><option>Bengaluru</option><option>Hyderabad</option><option>Other / verify</option></select></label>
+<label>Category <select id="category" onchange="render()"><option value="all">All</option><option>Product / SaaS</option><option>Fintech / Payments</option><option>GCC / Enterprise</option><option>Cloud / Infrastructure</option><option>Consumer / Marketplace</option><option>Specialized systems</option></select></label>
+<label>Status <select id="statusFilter" onchange="render()"><option value="all">All statuses</option><option>Not checked</option><option>Opening found</option><option>Applied</option><option>Referral requested</option><option>Interviewing</option><option>Closed / no fit</option></select></label>
+</div>
+</header>
+<main>
+<p class="intro">Tiers are prioritization for your profile—not claims that a company universally has excellent WLB or learning. Verify role, location, level, team culture and compensation in each posting.</p>
+<div id="main"></div>
+</main>
+<footer>Local browser tracker. Status selections persist in this browser via localStorage. Career URLs and search links are starting points; ATS routes can change.</footer>
 <script>
-const COMPANIES = [
-  // ── Tier 1: WLB, LEARNING, Bangalore, Food ──
-  {name:"SAP Labs",tier:"t1",perks:["wlb","learn","blr","food"],slug:"sap-labs",li:"SAP",careers:"https://jobs.sap.com/go/SAP-Jobs-in-Bangalore/942201/"},
-  {name:"VMware (Broadcom)",tier:"t1",perks:["wlb","learn","blr","food"],slug:"vmware",li:"VMware",careers:"https://careers.vmware.com/india"},
-  {name:"Nutanix",tier:"t1",perks:["wlb","learn","blr","food"],slug:"nutanix",li:"Nutanix",careers:"https://www.nutanix.com/company/careers"},
-  {name:"Qualcomm",tier:"t1",perks:["wlb","learn","blr","food"],slug:"qualcomm",li:"Qualcomm",careers:"https://careers.qualcomm.com/careers"},
-  {name:"Texas Instruments",tier:"t1",perks:["wlb","learn","blr","food"],slug:"texas-instruments",li:"Texas+Instruments",careers:"https://careers.ti.com/"},
-  {name:"Intuit",tier:"t1",perks:["wlb","learn","blr","food"],slug:"intuit",li:"Intuit",careers:"https://www.intuit.com/careers/locations/india/"},
-  {name:"Postman",tier:"t1",perks:["wlb","learn","blr","food"],slug:"postman",li:"Postman",careers:"https://www.postman.com/company/careers/"},
-  {name:"Akamai",tier:"t1",perks:["wlb","learn","blr","food"],slug:"akamai",li:"Akamai",careers:"https://www.akamai.com/careers"},
-  // ── Tier 1: WLB, LEARNING ──
-  {name:"HubSpot",tier:"t1",perks:["wlb","learn"],slug:"hubspot",li:"HubSpot",careers:"https://www.hubspot.com/careers"},
-  {name:"Airbnb",tier:"t1",perks:["wlb","learn"],slug:"airbnb",li:"Airbnb",careers:"https://careers.airbnb.com/"},
-  {name:"Spotify",tier:"t1",perks:["wlb","learn"],slug:"spotify",li:"Spotify",careers:"https://www.lifeatspotify.com/jobs"},
-  {name:"Shopify",tier:"t1",perks:["wlb","learn"],slug:"shopify",li:"Shopify",careers:"https://www.shopify.com/careers"},
-  {name:"HashiCorp",tier:"t1",perks:["wlb","learn"],slug:"hashicorp",li:"HashiCorp",careers:"https://hashicorp.com/jobs/open-positions"},
-
-  // ── Tier 2: WLB, LEARNING, Bangalore, Food ──
-  {name:"Salesforce",tier:"t2",perks:["wlb","learn","blr","food"],slug:"salesforce",li:"Salesforce",careers:"https://careers.salesforce.com/en/jobs/"},
-  {name:"ServiceNow",tier:"t2",perks:["wlb","learn","blr","food"],slug:"servicenow",li:"ServiceNow",careers:"https://careers.servicenow.com/jobs/"},
-  {name:"Fidelity",tier:"t2",perks:["wlb","learn","blr","food"],slug:"fidelity",li:"Fidelity+Investments",careers:"https://jobs.fidelity.com/in/jobs/"},
-  {name:"ThoughtWorks",tier:"t2",perks:["wlb","learn","blr","food"],slug:"thoughtworks",li:"Thoughtworks",careers:"https://www.thoughtworks.com/en-in/careers/jobs"},
-  {name:"JPMorgan",tier:"t2",perks:["wlb","learn","blr","food"],slug:"jpmorgan",li:"JPMorgan+Chase",careers:"https://jobs.jpmorganchase.com/"},
-  {name:"Zerodha",tier:"t2",perks:["wlb","learn","blr","food"],slug:"zerodha",li:"Zerodha",careers:"https://careers.zerodha.com/"},
-  {name:"Workday",tier:"t2",perks:["wlb","learn","blr","food"],slug:"workday",li:"Workday",careers:"https://www.workday.com/en-in/company/careers/overview.html"},
-  {name:"Freshworks",tier:"t2",perks:["wlb","learn","blr","food"],slug:"freshworks",li:"Freshworks",careers:"https://www.freshworks.com/company/life-at-freshworks/careers"},
-  {name:"Twilio",tier:"t2",perks:["wlb","learn","blr","food"],slug:"twilio",li:"Twilio",careers:"https://www.twilio.com/en-us/company/jobs"},
-  {name:"Booking.com",tier:"t2",perks:["wlb","learn","blr","food"],slug:"booking-com",li:"Booking.com",careers:"https://careers.booking.com/"},
-  {name:"Disney+ Hotstar",tier:"t2",perks:["wlb","learn","blr","food"],slug:"disney-hotstar",li:"Disney%2B+Hotstar",careers:"https://jobs.disneycareers.com/star-india-jobs"},
-  // ── Tier 2: WLB, LEARNING ──
-  {name:"Stripe",tier:"t2",perks:["wlb","learn"],slug:"stripe",li:"Stripe",careers:"https://stripe.com/jobs/search"},
-  {name:"Cloudflare",tier:"t2",perks:["wlb","learn"],slug:"cloudflare",li:"Cloudflare",careers:"https://www.cloudflare.com/careers/"},
-
-  // ── Tier 3: WLB, LEARNING, Bangalore, Food ──
-  {name:"PayPal",tier:"t3",perks:["wlb","learn","blr","food"],slug:"paypal",li:"PayPal",careers:"https://careers.pypl.com/"},
-  {name:"Razorpay",tier:"t3",perks:["wlb","learn","blr","food"],slug:"razorpay",li:"Razorpay",careers:"https://razorpay.com/jobs/"},
-  {name:"Visa Technology",tier:"t3",perks:["wlb","learn","blr","food"],slug:"visa",li:"Visa",careers:"https://corporate.visa.com/en/careers.html"},
-  {name:"Mastercard Technology",tier:"t3",perks:["wlb","learn","blr","food"],slug:"mastercard",li:"Mastercard",careers:"https://careers.mastercard.com/us/en/home"},
-  {name:"Target",tier:"t3",perks:["wlb","learn","blr","food"],slug:"target",li:"Target",careers:"https://indiajobs.target.com/"},
-  {name:"Walmart Global Tech",tier:"t3",perks:["wlb","learn","blr","food"],slug:"walmart",li:"Walmart+Global+Tech",careers:"https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html"},
-  {name:"Flipkart",tier:"t3",perks:["wlb","learn","blr","food"],slug:"flipkart",li:"Flipkart",careers:"https://www.flipkartcareers.com/"},
-  {name:"Meesho",tier:"t3",perks:["wlb","learn","blr","food"],slug:"meesho",li:"Meesho",careers:"https://www.meesho.io/"},
-  {name:"Oracle",tier:"t3",perks:["wlb","learn","blr","food"],slug:"oracle",li:"Oracle",careers:"https://www.oracle.com/in/careers/"},
-  {name:"Zendesk",tier:"t3",perks:["wlb","learn","blr","food"],slug:"zendesk",li:"Zendesk",careers:"https://jobs.zendesk.com/us/en/global-careers/"},
-  {name:"Uber",tier:"t3",perks:["wlb","learn","blr","food"],slug:"uber",li:"Uber",careers:"https://www.uber.com/in/te/careers/list/"},
-  {name:"Snowflake",tier:"t3",perks:["wlb","learn","blr","food"],slug:"snowflake",li:"Snowflake",careers:"https://careers.snowflake.com/us/en"},
-  {name:"Databricks",tier:"t3",perks:["wlb","learn","blr","food"],slug:"databricks",li:"Databricks",careers:"https://databricks.com/company/careers"},
-  {name:"Expedia",tier:"t3",perks:["wlb","learn","blr","food"],slug:"expedia",li:"Expedia",careers:"https://careers.expediagroup.com/"},
-  {name:"MakeMyTrip",tier:"t3",perks:["wlb","learn","blr","food"],slug:"makemytrip",li:"MakeMyTrip",careers:"https://careers.makemytrip.com/"},
-  {name:"Western Digital",tier:"t3",perks:["wlb","learn","blr","food"],slug:"western-digital",li:"Western+Digital",careers:"https://www.westerndigital.com/careers"},
-  {name:"Seagate",tier:"t3",perks:["wlb","learn","blr","food"],slug:"seagate",li:"Seagate",careers:"https://www.seagate.com/in/en/jobs/"},
-  {name:"Micron",tier:"t3",perks:["wlb","learn","blr","food"],slug:"micron",li:"Micron+Technology",careers:"https://careers.micron.com/"},
+const companies = [
+{name:"Intuit",tier:"A",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Java, backend, platform, cloud",career:"https://www.intuit.com/careers/locations/india/",note:"High-priority product target"},
+{name:"SAP Labs",tier:"A",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, enterprise platforms, cloud",career:"https://jobs.sap.com/",note:"Large India engineering presence"},
+{name:"Postman",tier:"A",cities:["Bengaluru"],cat:"Product / SaaS",stack:"API platform, backend, distributed systems",career:"https://www.postman.com/company/careers/",note:"Developer tools; check role/level"},
+{name:"ServiceNow",tier:"A",cities:["Bengaluru","Hyderabad"],cat:"Product / SaaS",stack:"Java, platform, SaaS, APIs",career:"https://careers.servicenow.com/",note:"Strong platform engineering target"},
+{name:"Freshworks",tier:"A",cities:["Chennai","Bengaluru"],cat:"Product / SaaS",stack:"Java, SaaS, backend, cloud",career:"https://www.freshworks.com/company/life-at-freshworks/careers/",note:"Prioritize India engineering roles"},
+{name:"PayPal",tier:"A",cities:["Chennai","Bengaluru"],cat:"Fintech / Payments",stack:"Java, payments, APIs, distributed systems",career:"https://careers.pypl.com/",note:"Relevant payments/backend roles"},
+{name:"Razorpay",tier:"A",cities:["Bengaluru"],cat:"Fintech / Payments",stack:"Java, payments, platform, APIs",career:"https://razorpay.com/jobs/",note:"Strong fintech target"},
+{name:"Walmart Global Tech",tier:"A",cities:["Bengaluru","Chennai"],cat:"GCC / Enterprise",stack:"Java, services, cloud, data platforms",career:"https://tech.walmart.com/content/walmart-global-tech/en_us/careers.html",note:"Large engineering organization"},
+{name:"Target",tier:"A",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, retail platforms, APIs",career:"https://indiajobs.target.com/",note:"Good GCC/product-engineering mix"},
+{name:"Oracle",tier:"A",cities:["Bengaluru","Chennai","Hyderabad"],cat:"GCC / Enterprise",stack:"Java, cloud, database, enterprise services",career:"https://www.oracle.com/in/careers/",note:"Filter carefully for product engineering"},
+{name:"Adobe",tier:"A",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Java, cloud services, platform",career:"https://careers.adobe.com/",note:"High-value aspirational/priority target"},
+{name:"BrowserStack",tier:"A",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Java/backend, developer tooling, cloud",career:"https://www.browserstack.com/careers",note:"Strong developer-product fit; verify India role"},
+{name:"Chargebee",tier:"A",cities:["Chennai","Bengaluru"],cat:"Product / SaaS",stack:"Java, billing, SaaS backend",career:"https://www.chargebee.com/careers/",note:"Particularly relevant Chennai target"},
+{name:"Zoho",tier:"A",cities:["Chennai","Other / verify"],cat:"Product / SaaS",stack:"Java and product backend (role-specific)",career:"https://www.zoho.com/careers/",note:"Chennai product company; role/location varies"},
+{name:"Atlassian",tier:"A",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Java, distributed systems, cloud",career:"https://www.atlassian.com/company/careers",note:"Competitive; keep as high-value target"},
+{name:"JPMorgan Chase",tier:"A",cities:["Bengaluru","Chennai","Hyderabad"],cat:"GCC / Enterprise",stack:"Java, Spring, APIs, financial systems",career:"https://careers.jpmorgan.com/",note:"Broad backend hiring ecosystem"},
+{name:"Visa",tier:"A",cities:["Bengaluru"],cat:"Fintech / Payments",stack:"Java, payments, platform APIs",career:"https://careers.visa.com/",note:"Check India technology roles"},
+{name:"Mastercard",tier:"A",cities:["Bengaluru"],cat:"Fintech / Payments",stack:"Java, payments, services",career:"https://careers.mastercard.com/",note:"Check role level and location"},
+{name:"Fidelity Investments",tier:"A",cities:["Bengaluru","Chennai"],cat:"GCC / Enterprise",stack:"Java, financial platforms, APIs",career:"https://jobs.fidelity.com/",note:"Strong GCC option"},
+{name:"Amazon",tier:"A",cities:["Bengaluru","Chennai","Hyderabad"],cat:"Consumer / Marketplace",stack:"Java, AWS, distributed systems",career:"https://www.amazon.jobs/",note:"Large opportunity pool; team variance"},
+{name:"Wells Fargo",tier:"A",cities:["Bengaluru","Chennai","Hyderabad"],cat:"GCC / Enterprise",stack:"Java, Spring, financial services",career:"https://www.wellsfargojobs.com/",note:"GCC/backend roles; evaluate team"},
+{name:"Goldman Sachs",tier:"A",cities:["Bengaluru","Hyderabad"],cat:"GCC / Enterprise",stack:"Java, services, financial platforms",career:"https://www.goldmansachs.com/careers",note:"Selective; technical interview focus"},
+{name:"Zerodha",tier:"B",cities:["Bengaluru"],cat:"Fintech / Payments",stack:"Backend/platform; verify language per role",career:"https://careers.zerodha.com/",note:"Smaller, selective openings"},
+{name:"SAP",tier:"B",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, enterprise platforms",career:"https://jobs.sap.com/",note:"SAP Labs India listed above; avoid duplicate applications"},
+{name:"Akamai",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Java, cloud, edge, distributed systems",career:"https://www.akamai.com/careers",note:"Good infrastructure/backend target"},
+{name:"HubSpot",tier:"B",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Java, SaaS backend",career:"https://www.hubspot.com/careers",note:"Confirm India-based role availability"},
+{name:"Salesforce",tier:"B",cities:["Bengaluru","Hyderabad"],cat:"Product / SaaS",stack:"Java, cloud, platform",career:"https://careers.salesforce.com/",note:"Large platform engineering footprint"},
+{name:"Workday",tier:"B",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, enterprise SaaS",career:"https://www.workday.com/en-in/company/careers/overview.html",note:"Good enterprise software target"},
+{name:"Thoughtworks",tier:"B",cities:["Bengaluru","Chennai","Other / verify"],cat:"Product / SaaS",stack:"Java, cloud, architecture, delivery",career:"https://www.thoughtworks.com/en-in/careers/jobs",note:"Evaluate client/project nature and WLB"},
+{name:"PayPal",tier:"B",cities:["Chennai","Bengaluru"],cat:"Fintech / Payments",stack:"Java, payments",career:"https://careers.pypl.com/",note:"Duplicate company record merged into A"},
+{name:"Razorpay",tier:"B",cities:["Bengaluru"],cat:"Fintech / Payments",stack:"Payments/backend",career:"https://razorpay.com/jobs/",note:"Duplicate company record merged into A"},
+{name:"Cloudflare",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Cloud / Infrastructure",stack:"Backend, networking, cloud; language varies",career:"https://www.cloudflare.com/careers/",note:"India role availability can be selective"},
+{name:"Stripe",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Fintech / Payments",stack:"Backend, payments, APIs",career:"https://stripe.com/jobs/search",note:"Highly selective; monitor India roles"},
+{name:"Nutanix",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Java, cloud, platform",career:"https://www.nutanix.com/company/careers",note:"Role may be systems/platform focused"},
+{name:"VMware / Broadcom",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Java, virtualization, cloud/platform",career:"https://careers.broadcom.com/",note:"Search Broadcom careers for former VMware teams"},
+{name:"Qualcomm",tier:"B",cities:["Bengaluru","Chennai","Hyderabad"],cat:"Specialized systems",stack:"Systems, platform; Java roles are less central",career:"https://careers.qualcomm.com/",note:"Apply only to software roles matching backend profile"},
+{name:"Texas Instruments",tier:"B",cities:["Bengaluru"],cat:"Specialized systems",stack:"Embedded/software systems; Java backend less common",career:"https://careers.ti.com/",note:"Selective fit for your stated stack"},
+{name:"Nutanix",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Cloud/platform",career:"https://www.nutanix.com/company/careers",note:"Duplicate merged"},
+{name:"Twilio",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Product / SaaS",stack:"APIs, cloud backend",career:"https://www.twilio.com/en-us/company/jobs",note:"Check current India locations"},
+{name:"Booking.com",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Consumer / Marketplace",stack:"Backend, marketplace, distributed systems",career:"https://careers.booking.com/",note:"Verify current India engineering openings"},
+{name:"Expedia Group",tier:"B",cities:["Bengaluru"],cat:"Consumer / Marketplace",stack:"Java/backend, travel platform",career:"https://careers.expediagroup.com/",note:"Good travel-tech role family"},
+{name:"MakeMyTrip",tier:"B",cities:["Bengaluru"],cat:"Consumer / Marketplace",stack:"Java/backend, marketplace",career:"https://careers.makemytrip.com/",note:"Relevant product backend roles"},
+{name:"Flipkart",tier:"B",cities:["Bengaluru"],cat:"Consumer / Marketplace",stack:"Java, distributed systems, commerce",career:"https://www.flipkartcareers.com/",note:"Strong product engineering target"},
+{name:"Meesho",tier:"B",cities:["Bengaluru"],cat:"Consumer / Marketplace",stack:"Backend, commerce, distributed systems",career:"https://www.meesho.io/",note:"Look for careers/jobs links and current openings"},
+{name:"Uber",tier:"B",cities:["Bengaluru","Hyderabad"],cat:"Consumer / Marketplace",stack:"Java/backend, distributed systems",career:"https://www.uber.com/in/en/careers/",note:"Selective; role/team dependent"},
+{name:"Snowflake",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Cloud data platform; languages vary",career:"https://careers.snowflake.com/",note:"Stretch; match backend/platform postings"},
+{name:"Databricks",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Cloud/data platform; languages vary",career:"https://www.databricks.com/company/careers",note:"Stretch target"},
+{name:"HashiCorp",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Cloud / Infrastructure",stack:"Cloud tooling, platform; language varies",career:"https://www.hashicorp.com/careers",note:"Check India-based positions"},
+{name:"Airbnb",tier:"C",cities:["Other / verify"],cat:"Consumer / Marketplace",stack:"Backend/platform; India location uncertain",career:"https://careers.airbnb.com/",note:"Keep as global aspirational; verify India eligibility"},
+{name:"Spotify",tier:"C",cities:["Other / verify"],cat:"Product / SaaS",stack:"Backend/platform; India location uncertain",career:"https://www.lifeatspotify.com/jobs",note:"Not a routine India-based target"},
+{name:"Shopify",tier:"C",cities:["Other / verify"],cat:"Product / SaaS",stack:"Backend/platform; location/work authorization varies",career:"https://www.shopify.com/careers",note:"Check location eligibility before investing"},
+{name:"Disney / Hotstar",tier:"B",cities:["Bengaluru"],cat:"Consumer / Marketplace",stack:"Backend, streaming, platform",career:"https://jobs.disneycareers.com/",note:"Search India technology roles"},
+{name:"Zendesk",tier:"B",cities:["Bengaluru"],cat:"Product / SaaS",stack:"SaaS backend, APIs",career:"https://jobs.zendesk.com/",note:"Confirm current engineering openings"},
+{name:"Western Digital",tier:"B",cities:["Bengaluru"],cat:"Specialized systems",stack:"Software/platform; role-specific",career:"https://www.westerndigital.com/careers",note:"Filter for backend/software roles"},
+{name:"Seagate",tier:"B",cities:["Bengaluru"],cat:"Specialized systems",stack:"Software/platform; role-specific",career:"https://www.seagate.com/jobs/",note:"Filter for backend/software roles"},
+{name:"Micron",tier:"B",cities:["Bengaluru","Hyderabad"],cat:"Specialized systems",stack:"Software/platform; role-specific",career:"https://careers.micron.com/",note:"Check India locations and role fit"},
+{name:"Okta",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Java/backend, identity, APIs",career:"https://www.okta.com/company/careers/",note:"Added: identity/security SaaS"},
+{name:"Zscaler",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Cloud security, backend/platform",career:"https://www.zscaler.com/careers",note:"Added: cloud/security engineering"},
+{name:"Red Hat",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Java, cloud, platform, open source",career:"https://www.redhat.com/en/jobs",note:"Added: platform engineering"},
+{name:"Lowe's India",tier:"B",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, retail platforms, cloud",career:"https://talent.lowes.com/us/en/india",note:"Added: retail technology GCC"},
+{name:"Tesco Technology",tier:"B",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, retail platforms, services",career:"https://www.tesco-careers.com/",note:"Added: retail engineering"},
+{name:"Amadeus",tier:"B",cities:["Bengaluru"],cat:"GCC / Enterprise",stack:"Java, travel platforms, APIs",career:"https://amadeus.com/en/careers",note:"Added: travel technology"},
+{name:"InMobi",tier:"B",cities:["Bengaluru"],cat:"Product / SaaS",stack:"Backend, ads/data platforms",career:"https://www.inmobi.com/company/careers",note:"Added: Bengaluru product/technology"},
+{name:"Zuora",tier:"B",cities:["Chennai","Bengaluru"],cat:"Product / SaaS",stack:"Java, billing, SaaS backend",career:"https://www.zuora.com/about/careers/",note:"Added: Chennai SaaS target"},
+{name:"M2P Fintech",tier:"B",cities:["Chennai","Bengaluru"],cat:"Fintech / Payments",stack:"Java, fintech APIs, platform",career:"https://m2pfintech.com/careers/",note:"Added: Chennai fintech target"},
+{name:"FourKites",tier:"B",cities:["Chennai","Bengaluru"],cat:"Product / SaaS",stack:"Java/backend, logistics platform",career:"https://www.fourkites.com/careers/",note:"Added: Chennai SaaS/logistics"},
+{name:"Icertis",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Product / SaaS",stack:"Java/cloud, contract lifecycle SaaS",career:"https://www.icertis.com/company/careers/",note:"Added: enterprise SaaS"},
+{name:"Boomi",tier:"B",cities:["Bengaluru","Other / verify"],cat:"Product / SaaS",stack:"Integration platform, APIs, cloud",career:"https://boomi.com/company/careers/",note:"Added: integration platform"},
+{name:"Darwinbox",tier:"B",cities:["Hyderabad","Bengaluru"],cat:"Product / SaaS",stack:"Java/backend, HR SaaS",career:"https://darwinbox.com/careers",note:"Added: SaaS engineering"},
+{name:"HighRadius",tier:"B",cities:["Hyderabad"],cat:"GCC / Enterprise",stack:"Java, enterprise fintech",career:"https://www.highradius.com/careers/",note:"Added: Hyderabad engineering target"},
+{name:"Athenahealth",tier:"B",cities:["Chennai"],cat:"GCC / Enterprise",stack:"Java, healthcare software, APIs",career:"https://www.athenahealth.com/careers",note:"Added: Chennai engineering target"},
+{name:"Wolters Kluwer",tier:"B",cities:["Chennai"],cat:"GCC / Enterprise",stack:"Java, Spring, APIs, SQL",career:"https://www.wolterskluwer.com/en/careers",note:"Current interview lead; track separately"},
+{name:"Citi",tier:"B",cities:["Chennai","Bengaluru","Hyderabad"],cat:"GCC / Enterprise",stack:"Java, Spring, financial systems",career:"https://jobs.citi.com/",note:"Added: large Java/backend GCC"},
+{name:"Akamai",tier:"B",cities:["Bengaluru"],cat:"Cloud / Infrastructure",stack:"Cloud/edge backend",career:"https://www.akamai.com/careers",note:"Duplicate merged"}
 ];
-
-const TIER_META = {
-  t1: { label: "Tier 1", cls: "t1", desc: "Excellent WLB · Excellent Learning — apply first" },
-  t2: { label: "Tier 2", cls: "t2", desc: "One Excellent, one Good — strong overall balance" },
-  t3: { label: "Tier 3", cls: "t3", desc: "Good WLB · Good Learning — solid and worth trying" },
-};
-
-const PERK_LABELS = {
-  wlb:   { emoji: "⚖️", label: "WLB",       cls: "wlb" },
-  learn:  { emoji: "📚", label: "Learning",   cls: "learn" },
-  blr:   { emoji: "📍", label: "Bangalore",  cls: "blr" },
-  food:  { emoji: "🍕", label: "Food",       cls: "food" },
-};
-
-const QUALITY = {
-  t1: { wlb: "Excellent", learn: "Excellent" },
-  t2: { wlb: "Excellent", learn: "Good" },
-  t3: { wlb: "Good", learn: "Good" },
-};
-
-let activeFilter = 'all';
-let activePerk = null;
-
-// Update stat counts
-function updateCounts() {
-  const t1 = COMPANIES.filter(c => c.tier === 't1').length;
-  const t2 = COMPANIES.filter(c => c.tier === 't2').length;
-  const t3 = COMPANIES.filter(c => c.tier === 't3').length;
-  document.getElementById('count-t1').textContent = t1;
-  document.getElementById('count-t2').textContent = t2;
-  document.getElementById('count-t3').textContent = t3;
-  document.getElementById('count-total').textContent = `${t1 + t2 + t3} companies`;
-  document.getElementById('footer').innerHTML =
-    `Built for Naveen &nbsp;·&nbsp; ${t1+t2+t3} WLB targets in Bangalore &nbsp;·&nbsp; Java Developer 2026`;
+const unique = [...companies.reduce((m,c)=>{if(!m.has(c.name))m.set(c.name,c);return m},new Map()).values()];
+let tier='all';
+const statuses=['Not checked','Opening found','Applied','Referral requested','Interviewing','Closed / no fit'];
+function key(c){return 'jobtrack:'+c.name}
+function getStatus(c){return localStorage.getItem(key(c))||'Not checked'}
+function getChecked(c){return localStorage.getItem('checked:'+c.name)||''}
+function setChecked(c,v){localStorage.setItem('checked:'+c.name,v)}
+function setStatus(c,v){localStorage.setItem(key(c),v);render()}
+function setTier(t,el){tier=t;document.querySelectorAll('.controls .btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');render()}
+function cityText(c){return c.cities.join(', ')}
+function jobSearch(c,site){let q=encodeURIComponent(c.name+' Java backend software engineer');if(site==='LinkedIn')return 'https://www.linkedin.com/jobs/search/?keywords='+q+'&location=India';return 'https://www.google.com/search?q='+encodeURIComponent('site:naukri.com '+c.name+' Java backend jobs India')}
+function render(){
+ const q=document.getElementById('search').value.toLowerCase(),city=document.getElementById('city').value,cat=document.getElementById('category').value,st=document.getElementById('statusFilter').value;
+ let list=unique.filter(c=>(tier==='all'||c.tier===tier)&&(!q||(c.name+' '+c.stack+' '+cityText(c)+' '+c.note).toLowerCase().includes(q))&&(city==='all'||c.cities.includes(city))&&(cat==='all'||c.cat===cat)&&(st==='all'||getStatus(c)===st));
+ document.getElementById('visible').textContent=list.length;
+ let counts={A:0,B:0,C:0};unique.forEach(c=>counts[c.tier]++);document.getElementById('aCount').textContent=counts.A;document.getElementById('bCount').textContent=counts.B;document.getElementById('cCount').textContent=counts.C;document.getElementById('total').textContent=unique.length;
+ const labels={A:'Priority A — best alignment / regular monitoring',B:'Selective B — good targets; role and location matter',C:'Opportunistic C — aspirational or location eligibility uncertain'};
+ let out='';
+ ['A','B','C'].forEach(t=>{let group=list.filter(c=>c.tier===t);if(!group.length)return;out+=`<section class="tier"><h2>${labels[t]} <span>· ${group.length} companies</span></h2><div class="grid">`;group.forEach(c=>{out+=`<article class="card"><div class="top"><div class="name">${c.name}</div><span class="badge">${c.tier} · ${c.cat}</span></div><div class="meta">📍 ${cityText(c)}</div><div class="meta">${c.stack}</div><div class="tags"><span class="tag">${c.note}</span></div><div class="links"><a class="career" target="_blank" rel="noopener" href="${c.career}">Official careers ↗</a><a target="_blank" rel="noopener" href="${jobSearch(c,'LinkedIn')}">LinkedIn jobs ↗</a><a target="_blank" rel="noopener" href="${jobSearch(c,'Naukri')}">Naukri / web search ↗</a></div><select class="status" aria-label="Application status for ${c.name}" onchange="setStatus(unique.find(x=>x.name===${JSON.stringify(c.name)}),this.value)">${statuses.map(s=>`<option ${getStatus(c)===s?'selected':''}>${s}</option>`).join('')}</select><label class="meta">Last checked <input type="date" value="${getChecked(c)}" onchange="setChecked(unique.find(x=>x.name===${JSON.stringify(c.name)}),this.value)"></label></article>`});out+='</div></section>'});
+ document.getElementById('main').innerHTML=out||'<div class="empty">No companies match these filters.</div>';
 }
-
-function setFilter(f) {
-  activeFilter = f;
-  ['all','t1','t2','t3'].forEach(k => {
-    const b = document.getElementById('btn-'+k);
-    b.className = 'filter-btn';
-    if (k === f) b.className += k === 'all' ? ' active' : ` ${k}a`;
-  });
-  render();
-}
-
-function togglePerk(p) {
-  activePerk = activePerk === p ? null : p;
-  ['wlb','learn','blr','food'].forEach(k => {
-    const b = document.getElementById('perk-'+k);
-    b.className = 'perk-btn';
-    if (k === activePerk) b.className += ` active-${k}`;
-  });
-  render();
-}
-
-function naukri(c) {
-  return `https://www.naukri.com/java-developer-jobs-in-${c.slug}?experience=1,3`;
-}
-function linkedin(c) {
-  return `https://www.linkedin.com/jobs/search/?keywords=Java+Developer+${c.li}&location=Bengaluru%2C+Karnataka&f_E=2%2C3`;
-}
-
-function initials(name) {
-  return name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-}
-
-function perkTags(perks, tier) {
-  return perks.map(p => {
-    const info = PERK_LABELS[p];
-    return `<span class="perk-tag perk-${info.cls}">${info.emoji} ${info.label}</span>`;
-  }).join('');
-}
-
-function render() {
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const main = document.getElementById('main');
-
-  const filtered = COMPANIES.filter(c => {
-    const tierOk = activeFilter === 'all' || c.tier === activeFilter;
-    const nameOk = !q || c.name.toLowerCase().includes(q);
-    const perkOk = !activePerk || c.perks.includes(activePerk);
-    return tierOk && nameOk && perkOk;
-  });
-
-  if (!filtered.length) {
-    main.innerHTML = `<div class="empty"><p style="font-size:32px">🔍</p><p>No companies match your search.</p></div>`;
-    return;
-  }
-
-  const linkIcon = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
-
-  const tiers = ['t1', 't2', 't3'];
-  let html = '';
-
-  tiers.forEach(tier => {
-    const group = filtered.filter(c => c.tier === tier);
-    if (!group.length) return;
-    const meta = TIER_META[tier];
-    html += `
-      <div class="tier-section" id="section-${tier}">
-        <div class="tier-header">
-          <span class="tier-tag ${meta.cls}">${meta.label}</span>
-          <span class="tier-header-text">${meta.desc} &nbsp;·&nbsp; ${group.length} companies</span>
-        </div>
-        <div class="company-grid">
-          ${group.map((c, i) => `
-            <div class="company-card" style="animation-delay:${i * 0.03}s">
-              <div class="co-top">
-                <div class="co-initial ${c.tier}">${initials(c.name)}</div>
-                <div class="co-name">${c.name}</div>
-              </div>
-              <div class="co-bottom">
-                <div class="co-perks">${perkTags(c.perks, c.tier)}</div>
-                <div class="co-links">
-                  <a class="co-link naukri" href="${naukri(c)}" target="_blank">${linkIcon} Naukri</a>
-                  <a class="co-link linkedin" href="${linkedin(c)}" target="_blank">${linkIcon} LinkedIn</a>
-                  <a class="co-link careers" href="${c.careers}" target="_blank">${linkIcon} Careers</a>
-                </div>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </div>`;
-  });
-
-  main.innerHTML = html;
-}
-
-updateCounts();
 render();
 </script>
 </body>
